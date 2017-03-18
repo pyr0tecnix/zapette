@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Application - Zapette</title>
+  <meta name="description" content="Dashboard du projet Zapette MoT">
+  <meta name="author" content="Patrice Vieyra - 2017">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" type="text/css" href="application.css">
+  <link rel="stylesheet" type="text/css" href="validation.css">
+
+  <script type="text/javascript" src="ajax.js"></script>
+  <script type="text/javascript" src="form.js"></script>
+  <script type="text/javascript" src="outils.js"></script>
+  <script type="text/javascript" src="import-export.js"></script>
+  <script type="text/javascript" src="application.js"></script>
+  <script type="text/javascript" src="application-lock.js"></script>
+  <script type="text/javascript" src="application-buttons.js"></script>
+
+</head>
+<body onload="getInitialData_ZapetteApp()">
+  <div class="" id="id">
+    <h1>Zapette</h1>
+    <div class="row">
+      <!--  Bloc gauche -->
+      <div class="one-half column">
+        <div class="row">
+          <div class="one-half column">
+            <form id="form_config">
+            <input type="radio" name="radio" id="radio1" class="radio" checked/>
+            <label for="radio1" id="label1" class="radio-button">1</label>
+            <input type="radio" name="radio" id="radio2" class="radio"/>
+            <label for="radio2" id="label2" class="radio-button">2</label>
+          </div>
+        </div>
+        <div class="row">
+            <div class="one-half column">
+              <input type="radio" name="radio" id="radio3" class="radio"/>
+              <label for="radio3" id="label3" class="radio-button">3</label>
+              <input type="radio" name="radio" id="radio4" class="radio"/>
+              <label for="radio4" id="label4" class="radio-button">4</label>
+          </div>
+        </div>
+      </div>
+      <!--  Bloc droit -->
+      <div class="one-half column">
+        <div class="row">
+          <div class="one-half column">
+            <label for="IP">Cible - Adresse IP</label>
+            <input type="text" class="u-full-width" placeholder="192.168.0.42" id="IP" required pattern="((^|\.)((25[0-5])|(2[0-4]\d)|(1\d\d)|([1-9]?\d))){4}$">
+            <label for="port">Cible - Port OSC</label>
+            <input type="number" class="u-full-width" placeholder="8000" id="port" required>
+          </div>
+          <div class="one-half column">
+            <label for="adresse">Message - Adresse </label>
+            <input type="text" class="u-full-width" placeholder="shutter" id="adresse" required>
+            <label for="valeur">Message - Valeur</label>
+            <input type="text" class="u-full-width" placeholder="valeur" id="valeur">
+          </div>
+          <input id = "input_upload" class="button-primary" type="submit" value="Uploader">
+          <input class="button-primary" type="file" id = "hiddenfile" style="display:none;" onchange="importFile(this.files)">
+          <input id = "input_import" class="button-primary" type="button" value="Importer"/>
+          <input id = "input_export" value = "Exporter" type="button" class="button button-primary"/>
+          <input id="lock_chk" class="" type="checkbox" checked="true"> Unlock
+        </div>
+      </div>
+    </div>
+  </form>
+
+
+  </div>
+    <a href = "accueil.html">Retour</a>
+  </div>
+  <!-- End Document
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+</body>
+</html>

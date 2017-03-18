@@ -1,0 +1,83 @@
+div.radio {
+  clear: both;
+  margin: 0 50px;
+  display: inline-block;
+  list-style: none; /* pour enlever les puces sur IE7 */
+  width: 100px;
+}
+
+label.radio-button {
+  float: right;
+  display: inline;
+  width: 100px;
+  height: 100px;
+  border-radius: 3px;
+  border: 1px solid #D1D3D4;
+  background-color: #2980b9;
+}
+
+/* hide input */
+input.radio:empty {
+  margin-left: -999px;
+}
+
+/* style label */
+input[type=radio]:empty ~ label.radio-button {
+  position: relative;
+  float: left;
+  line-height: 2.5em;
+  text-indent: 3.25em;
+  margin-top: 2em;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+input[type=radio]:empty ~ label.radio-button:before {
+  position: absolute;
+  display: block;
+  content: '';
+  width: 2.5em;
+  background: #2980b9;
+  border-radius: 3px 0 0 3px;
+}
+
+/* toggle hover */
+input[type=radio]:hover:not(:checked) ~ label.radio-button:before {
+  content:'\2714';
+  text-indent: .9em;
+  color: #C2C2C2;
+}
+
+input[type=radio]:hover:not(:checked) ~ label.radio-button {
+  color: #888;
+}
+
+/* toggle on */
+input[type=radio]:checked+label.radio-button:before {
+  content:'\2714';
+  text-indent: .9em;
+  color: #9CE2AE;
+  background-color: #2980b9;
+}
+
+input[type=radio]:checked ~ label.radio-button {
+  color: #777;
+}
+
+ /*radio focus */
+input[type=radio]:focus ~ label.radio-button:before {
+  box-shadow: 0 0 0 3px #999;
+}
+
+
+
+/*Checkbox*/
+
+
+/*Boutons désactivés*/
+input[type=button]:disabled, input[type=submit]:disabled{
+  background-color: #cccccc;
+}
