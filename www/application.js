@@ -54,9 +54,11 @@ function addEventListener() {
   _lockChk.addEventListener("change", function(event){
     if(_lockChk.checked) {
       lockFunctions();
+      document.querySelector("#lbl_lock_chk").innerHTML = "Unlock";
     }
     else {
       unlockFunctions();
+      document.querySelector("#lbl_lock_chk").innerHTML = "Lock";
     }
   });
   /*Ajout d'un listener sur le click et le survol du bouton 1*/
