@@ -20,10 +20,10 @@ function click(id) {
   console.log("STACK - click");
   /*Modifications vérouillées => On envoie l'ID*/
   if(document.querySelector("#lock_chk").checked) {
-    sendData("bonton_" + id);
+    sendData("bouton_" + id);
   }
   else {
-    setForm(getData("application_zapette_" + id));
+    setForm(getData("zapette_commande_" + id));
   }
 }
 
@@ -32,9 +32,9 @@ Fonction: hover
 Purpose : Récupère les données de la commande 'id'
 Comments	: Cette fonction est appelée au survol d'un des boutons radios
 ====================================================================== */
-function hover() {
+function hover(id) {
   console.log("STACK - hover");
   if(document.querySelector("#lock_chk").checked) {
-    setForm(getData("application_zapette_" + id));
+    setForm(getData("zapette_commande_" + id));
   }
 }

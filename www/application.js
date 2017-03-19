@@ -14,11 +14,11 @@ Liste des fonctions :
 /* ======================================================================
 Fonction: getInitialData_ZapetteApp
 Purpose : Appelle les fonctions setForm et addEventListener
-Comments	: Cette fonction est appelée au chargement de la page capplication.html
+  Comments	: Cette fonction est appelée au chargement de la page application.html
 ====================================================================== */
 function getInitialData_ZapetteApp() {
   console.log("STACK - getInitialConfig");
-  setForm(getData("application_zapette_1"));
+  setForm(getData("zapette_commande_1"));
   addEventListener();
   /*Vérouillage au chargement*/
   lockFunctions();
@@ -30,12 +30,12 @@ Purpose : Ajoute les listeners utilisées dans la page html, formulaire, import 
 ====================================================================== */
 function addEventListener() {
   console.log("STACK - addEventListener");
-  /*Ajout d'un listener sur la soumission du formulaire de modification de la config*/
+  /*Ajout d'un listener sur la soumission du formulaire*/
   var _form = document.querySelector("#form_config");
   _form.addEventListener("submit", function(event){
     /*Annule la soumission classique du formulaire*/
     event.preventDefault();
-    sendFormData("form_config");
+    sendFormData("form_config", 'setdata/3');
   });
   /*Ajout d'un listener pour l'exportation du script*/
   var _exportButton = document.querySelector("#input_export");
