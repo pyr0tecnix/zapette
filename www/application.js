@@ -14,11 +14,12 @@ Liste des fonctions :
 /* ======================================================================
 Fonction: getInitialData_ZapetteApp
 Purpose : Appelle les fonctions setForm et addEventListener
-  Comments	: Cette fonction est appelée au chargement de la page application.html
+Comments	: Cette fonction est appelée au chargement de la page application.html
 ====================================================================== */
 function getInitialData_ZapetteApp() {
-  console.log("STACK - getInitialConfig");
-  setForm(getData("zapette_commande_1"));
+  console.log("STACK - getInitialData_ZapetteApp");
+  getData("zapette_commande_1", setForm);
+  getData("manifest", displayAppData);
   addEventListener();
   /*Vérouillage au chargement*/
   lockFunctions();
@@ -35,7 +36,7 @@ function addEventListener() {
   _form.addEventListener("submit", function(event){
     /*Annule la soumission classique du formulaire*/
     event.preventDefault();
-    sendFormData("form_config", 'setdata/3');
+    sendFormData("form_config", "setdata", getActiveRadio());
   });
   /*Ajout d'un listener pour l'exportation du script*/
   var _exportButton = document.querySelector("#input_export");
@@ -105,4 +106,23 @@ fichier import-export.js
 function onFileReadComplete(event) {
   console.log("STACK - import fin");
   setForm(event.target.result);
+}
+
+
+/* ======================================================================
+Fonction: getActiveRadio
+Purpose : Permet de récupérer l'identifiant du radio actif
+Comments	: Cette fonction est appelée lors de l'appel de la fonction sendFormData
+déclenché par la soumission du formulaire
+====================================================================== */
+function getActiveRadio() {
+  console.log("STACK - getActiveRadio");
+  var id = "";
+  for (cpt=1; cpt < 5; cpt++) {
+    if(document.querySelector("#radio" + cpt).checked) {
+      id = cpt;
+    }
+  }
+  console.log(id);
+  return id;
 }

@@ -23,7 +23,7 @@ function click(id) {
     sendData("bouton_" + id);
   }
   else {
-    setForm(getData("zapette_commande_" + id));
+    getData("zapette_commande_" + id, setForm);
   }
 }
 
@@ -35,6 +35,6 @@ Comments	: Cette fonction est appelée au survol d'un des boutons radios
 function hover(id) {
   console.log("STACK - hover");
   if(document.querySelector("#lock_chk").checked) {
-    setForm(getData("zapette_commande_" + id));
+    getData("zapette_commande_" + id, setForm);
   }
 }
