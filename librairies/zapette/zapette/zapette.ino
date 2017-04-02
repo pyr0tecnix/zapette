@@ -8,22 +8,18 @@
 #include <FS.h>
 #include <ESP8266HTTPUpdateServer.h>
 
-#include <baballe.h>
+#include <zapette.h>
 #include <motCommande.h>
 #include <moTSerial.h>
-#include <moTLED.h>
-#include <baballeScript.h>
 #include <moTWIFI.h>
 #include <moTBonjour.h>
-#include <baballeButton.h>
-#include <moTOTA.h>
-#include <baballeWebserver.h>
+#include <zapetteWebserver.h>
 
-Baballe _baballe = Baballe();
+Zapette _zapette = Zapette();
 void setup() {
-  _baballe.init();
+  _zapette.init();
 }
 
 void loop() {
-  _baballe.run();
+  _zapette.run();
 }

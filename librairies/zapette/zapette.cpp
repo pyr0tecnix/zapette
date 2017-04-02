@@ -23,29 +23,18 @@ Publiques
 
 Zapette::Zapette() {}
 
-
-
 void Zapette::init() {
 
 	/*Initialisation de la liaison série*/
 	MoTSerial::begin(115200);
 	MoTSerial::setVerboseLevel(DEBUG);
-
-	MoTSerial::print("Zapette MoT - version ", INFO, false);
-	MoTSerial::print(VERSION, INFO, true);
-	MoTSerial::print("Initialisation de la Zapette..", INFO, true);
-
-	/*Initialisation du bouton*/
-	BaballeButton::init();
-
-	/*Initialisation des LEDs*/
-	MoTLEDRGB::init(PIN_R, PIN_G, PIN_B);
+	MoTSerial::print("Initialisation de l'application..", INFO, true);
 
 	/*Initialisation du Wifi*/
 	MoTWIFI::init("Zappette_001", "", AP);
 
 	/*Initialisation du webserver*/
-	BaballeWebserver::init();
+	ZapetteWebserver::init();
 	MoTSerial::print("Webserver Ok", DEBUG, true);
 
 	/*Initialisation du protocole Bonjour/Zeroconf*/
@@ -54,6 +43,9 @@ void Zapette::init() {
 	/*Ajout du service HTTP*/
 	MoTBonjour::addService("http", 80, false);
 
+	/*Chargement du manifeste*/
+	Manifest::load();
+	Manifest::print();
 	MoTSerial::print("Ok", INFO, true);
 }
 
@@ -61,19 +53,11 @@ void Zapette::init() {
 /*Lancement de l'application
 Liste des modules ayant besoin d'un appel en boucle
 - module webserver
-- module bouton
-- module script
 
 Paramètes : aucun
 Retour : aucun
 */
 void Zapette::run() {
-	BaballeButton::run();
-	yield();
-	if(BaballeButton::getState() == true){
-		BaballeButton::setState(false);
-		BaballeScript::run();
-		yield();
-	}
-	BaballeWebserver::run();
+
+	ZapetteWebserver::run();
 }

@@ -1,5 +1,5 @@
 /*
-Dernière modification : 13/01/17
+Dernière modification : 18/03/17
 © Patrice Vieyra - contact@magicofthings.fr
 
 Librairie contenant l'application Zapette
@@ -22,18 +22,11 @@ Publiques
 #ifndef zapette
 #define zapette
 
-#define VERSION ((const char*)"1.0")
-
-
 /*Gestion des commandes générales*/
 #include <moTCommande.h>
 
 /*Gestion des messages série*/
 #include <moTSerial.h>
-
-
-/*Gestion du bouton*/
-#include <moTButton.h>
 
 /*Gestion de Bonjour/Zeroconf*/
 #include <moTBonjour.h>
@@ -42,7 +35,10 @@ Publiques
 #include <moTWIFI.h>
 
 /*Gestion du webserver*/
-// #include <baballeWebserver.h>
+#include <zapetteWebserver.h>
+
+/*Manifeste*/
+#include <moTConfig.h>
 
 class Zapette {
 
