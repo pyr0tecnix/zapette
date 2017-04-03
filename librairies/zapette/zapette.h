@@ -40,6 +40,9 @@ Publiques
 /*Manifeste*/
 #include <moTConfig.h>
 
+/*Gestion de l'OSC*/
+#include <motOSC.h>
+
 class Zapette {
 
 public:

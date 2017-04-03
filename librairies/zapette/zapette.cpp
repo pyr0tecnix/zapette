@@ -25,20 +25,50 @@ Zapette::Zapette() {}
 
 void Zapette::init() {
 
+
+	/*Variables locales*/
+	bool _retour = false;
+	const char *_ssid = "MoT-Zapette_001";
+	const char *_password = "";
+
 	/*Initialisation de la liaison série*/
 	MoTSerial::begin(115200);
 	MoTSerial::setVerboseLevel(DEBUG);
 	MoTSerial::print("Initialisation de l'application..", INFO, true);
 
-	/*Initialisation du Wifi*/
-	MoTWIFI::init("Zappette_001", "", AP);
+	/*Chargement de la configuration*/
+	MoTSerial::print("Chargement de la configuration WiFi client", INFO, true);
+	_retour = MoTConfigWiFiClient::load();
+
+	if(!_retour) {
+		MoTSerial::print("Démarrage en mode dégradé suite à une erreur de chargement de la configuration", INFO, true);
+		MoTSerial::print("Chargement de la configuration WiFi AP", INFO, true);
+		_retour = MoTConfigWiFiAP::load();
+		if(!_retour) {
+			MoTSerial::print("Chargement de la configuration WiFi AP par défaut", INFO, true);
+			MoTWIFI::init(_ssid, _password, AP);
+			MoTBonjour::init("MoT-Zapette_001");
+		}
+		else {
+			MoTWIFI::init(MoTConfigWiFiAP::getWifiSSID(), MoTConfigWiFiAP::getWifiPassword(), AP);
+			MoTBonjour::init(MoTConfigWiFiAP::getModuleBonjourName());
+		}
+	}
+	else {
+		MoTWIFI::init(MoTConfigWiFiClient::getWifiSSID(), MoTConfigWiFiClient::getWifiPassword(), MoTConfigWiFiClient::getModuleOscIp(), MoTConfigWiFiClient::getWifiMasque(), MoTConfigWiFiClient::getWifiPasserelle());
+		/*Initialisation de l'OSC avec un port par défaut*/
+		MoTOSC::init(MoTConfigWiFiClient::getModuleOscIp(), MoTConfigWiFiClient::getMasterOscPort(), MoTConfigWiFiClient::getModuleOscPort());
+
+		/*Initialisation du protocole Bonjour/Zeroconf*/
+		MoTBonjour::init(MoTConfigWiFiClient::getModuleBonjourName());
+
+		/*Ajout du service OSC*/
+		MoTBonjour::addService("osc", MoTConfigWiFiClient::getMasterOscPort(), true);
+	}
 
 	/*Initialisation du webserver*/
 	ZapetteWebserver::init();
 	MoTSerial::print("Webserver Ok", DEBUG, true);
-
-	/*Initialisation du protocole Bonjour/Zeroconf*/
-	MoTBonjour::init("Zappette_001");
 
 	/*Ajout du service HTTP*/
 	MoTBonjour::addService("http", 80, false);
@@ -58,6 +88,5 @@ Paramètes : aucun
 Retour : aucun
 */
 void Zapette::run() {
-
 	ZapetteWebserver::run();
 }

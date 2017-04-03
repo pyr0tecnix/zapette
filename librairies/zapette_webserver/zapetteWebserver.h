@@ -23,6 +23,7 @@ Méthodes
 
 
 #include <moTWebserver.h>
+#include <moTOSC.h>
 
 class ZapetteWebserver : protected MoTWebserver {
 
@@ -40,6 +41,9 @@ class ZapetteWebserver : protected MoTWebserver {
     static void handleReadCommand();
     static void handleWriteCommand();
     static void handleExecuteCommand();
+
+    static void execute(char* data);
+
 };
 
 
