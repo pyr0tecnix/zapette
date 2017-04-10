@@ -13,6 +13,7 @@
 #include <moTSerial.h>
 #include <moTWIFI.h>
 #include <moTBonjour.h>
+#include <moTStorage.h>
 #include <zapetteWebserver.h>
 
 Zapette _zapette = Zapette();

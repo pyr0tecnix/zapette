@@ -36,9 +36,12 @@ void Zapette::init() {
 	MoTSerial::setVerboseLevel(DEBUG);
 	MoTSerial::print("Initialisation de l'application..", INFO, true);
 
+	/*Initialisation de la mémoire*/
+	MoTStorage::init();
+
 	/*Chargement de la configuration*/
 	MoTSerial::print("Chargement de la configuration WiFi client", INFO, true);
-	_retour = MoTConfigWiFiClient::load();
+	// _retour = MoTConfigWiFiClient::load();
 
 	if(!_retour) {
 		MoTSerial::print("Démarrage en mode dégradé suite à une erreur de chargement de la configuration", INFO, true);

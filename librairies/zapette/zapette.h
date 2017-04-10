@@ -43,6 +43,9 @@ Publiques
 /*Gestion de l'OSC*/
 #include <motOSC.h>
 
+/*Gestion de la mémoire*/
+#include <motStorage.h>
+
 class Zapette {
 
 public:
