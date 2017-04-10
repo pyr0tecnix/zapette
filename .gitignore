@@ -1,0 +1,21 @@
+#Fichiers web de MoTGenerique
+
+www/accueil.css
+www/accueil.html
+www/ajax.js
+www/config-ota.html
+www/config-ota.js
+www/config-pin.html
+www/config-pin.js
+www/config-wifi-ap.html
+www/config-wifi-ap.js
+www/config-wifi-client.html
+www/config-wifi-client.js
+www/form.js
+www/import-export.js
+www/manifest.js
+www/menu.css
+www/menu.js
+www/outils.js
+www/style.css
+www/validation.css
