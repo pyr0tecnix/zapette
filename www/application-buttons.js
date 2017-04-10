@@ -20,7 +20,7 @@ function click(id) {
   console.log("STACK - click");
   /*Modifications vérouillées => On envoie l'ID*/
   if(document.querySelector("#lock_chk").checked) {
-    sendData("bouton_" + id);
+    sendData("zapette_commande_" + id, "execute");
   }
   else {
     getData("zapette_commande_" + id, setForm);

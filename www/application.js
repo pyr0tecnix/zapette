@@ -36,7 +36,7 @@ function addEventListener() {
   _form.addEventListener("submit", function(event){
     /*Annule la soumission classique du formulaire*/
     event.preventDefault();
-    sendFormData("form_config", "setdata", getActiveRadio());
+    sendFormData("form_config", "setdata", "zapette_commande_" + getActiveRadio());
   });
   /*Ajout d'un listener pour l'exportation du script*/
   var _exportButton = document.querySelector("#input_export");
