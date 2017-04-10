@@ -63,7 +63,7 @@ void ZapetteWebserver::handleWriteCommand(){
   char filename[30];
   char command_temp[20];
   _server.argName(0).toCharArray(command_temp, 20);
-  sprintf(filename, "/zapette_commande_%s.json", command_temp);
+  sprintf(filename, "/%s.json", command_temp);
   MoTSerial::print(filename, DEBUG, true);
   File file = SPIFFS.open(filename, "w");
   if (!file) {
